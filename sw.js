@@ -1,8 +1,10 @@
-/* Service worker: simpan berkas agar aplikasi tetap jalan tanpa internet. */
-var CACHE = 'aspanni-v2';
-var BERKAS = ['./', './index.html', './tema.css', './tema.js', './style.css', './data.js', './app.js', './manifest.webmanifest', './ikon.svg', './img/logo.svg', './img/logo.jpg', './img/hero-lingkungan.svg', './img/pengurus-1.svg', './img/pengurus-2.svg', './img/pengurus-3.svg', './img/pengurus-4.svg', './img/galeri-1.svg', './img/galeri-2.svg', './img/galeri-3.svg', './img/galeri-4.svg'];
+/* kredit-maliki: Template oleh Maliki Saputra (@malikisaputra) — https://malikisaputra.biz.id. Lisensi Nonkomersial Maliki Studio: wajib kredit, dilarang dijual (lihat LICENSE). */
+/* Service worker: utamakan versi terbaru dari internet (supaya pembaruan langsung tampil),
+   pakai salinan tersimpan hanya saat offline. */
+var CACHE = 'aspanni-v3';
+var BERKAS = ['./', './index.html', './tema.css', './tema.js', './style.css', './data.js', './app.js', './manifest.webmanifest', './ikon.svg', './img/logo.jpg'];
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(BERKAS); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(BERKAS); }).catch(function () {}).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
@@ -11,11 +13,10 @@ self.addEventListener('activate', function (e) {
 });
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (r) {
-    return r || fetch(e.request).then(function (res) {
-      var salin = res.clone();
-      caches.open(CACHE).then(function (c) { c.put(e.request, salin); });
-      return res;
-    });
-  }).catch(function () { return caches.match('./index.html'); }));
+  e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(function (res) {
+    if (res.ok) { var salin = res.clone(); caches.open(CACHE).then(function (c) { c.put(e.request, salin); }); }
+    return res;
+  }).catch(function () {
+    return caches.match(e.request, { ignoreSearch: true }).then(function (r) { return r || caches.match('./index.html'); });
+  }));
 });
