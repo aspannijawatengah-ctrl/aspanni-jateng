@@ -2,7 +2,7 @@
 /* GAMBAR — SATU tempat untuk semua logo & foto. Ganti = timpa berkas di img/ (nama sama) atau ubah path di sini.
    Kosongkan ('') untuk menyembunyikan. Bila gagal dimuat, otomatis kembali ke ikon/inisial. */
 window.GAMBAR = {
-  logo: 'img/logo.png',                 // logo ASPANNI DPW Jateng: simpan berkasnya sebagai img/logo.png. Header + kop surat + KTA (persegi, mis. 256×256)
+  logo: 'img/logo.jpg',                 // logo ASPANNI DPW Jateng (img/logo.jpg). Header + kop surat + KTA (persegi, mis. 256×256)
   hero: '',                             // foto kegiatan di beranda (1600×1000). Kosong = ilustrasi bawaan
   pengurus: ['img/pengurus-1.svg', 'img/pengurus-2.svg', 'img/pengurus-3.svg', 'img/pengurus-4.svg'], // urut sesuai daftar pengurus (1:1, 400×400)
   galeri: [                             // galeri kegiatan (4:3, 800×600)

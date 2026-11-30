@@ -476,3 +476,4 @@ html.mode-pilih [data-pilih-hover] { outline: 2px solid var(--tema-aksen) !impor
 .kta-ttd .ruang { height: 7mm; }
 .pratinjau-surat .kta-halaman { min-height: 120mm; margin-bottom: -40mm; }
 @media (max-width: 460px) { .stat .nilai[data-rp] { font-size: 19px; white-space: nowrap; } }
+.merek-logo .merek-gambar { object-fit: contain; background: #fff; }
