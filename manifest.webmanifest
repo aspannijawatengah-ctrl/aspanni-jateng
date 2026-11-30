@@ -1,0 +1,12 @@
+{
+  "name": "ASPANNI Jawa Tengah",
+  "short_name": "ASPANNI Jateng",
+  "description": "Asosiasi Panti Asuhan Anak Indonesia DPW Jawa Tengah: anggota, program, iuran, kas, KTA & surat",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf5ea",
+  "theme_color": "#163d7a",
+  "lang": "id",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
